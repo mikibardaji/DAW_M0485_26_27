@@ -17,11 +17,51 @@ public class PedraPaperTisoraModular {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
+        int contadorUsuario=0, contMaquina=0;
+        int elecUsuario, elecMaquina, quienGana;
+        
+        do{
+            elecUsuario = eleccionUsuario();
+            elecMaquina = eleccionMaquina();
+
+            imprimirEleccion(elecUsuario, true);
+            imprimirEleccion(elecMaquina, false);
+
+            quienGana = guanyador(elecUsuario, elecMaquina);
+            //5,6,7
+            if (quienGana==6)
+            {
+                System.out.println("Empate");
+            }
+            else if (quienGana ==5)
+            {
+                System.out.println("Gana el jugador");
+                contadorUsuario = actualizarContador(contadorUsuario);
+            }
+            else if (quienGana==7)    
+            {
+                System.out.println("Has perdido el juego");
+                contMaquina = actualizarContador(contMaquina);
+            }
+
+            mostrarMarcador(contadorUsuario, contMaquina);
+            
+        }while (seguirJugando(contadorUsuario, contMaquina));
+         
+        if (contadorUsuario >=3)
+        {
+            System.out.println("FELICIDADES!!!!");
+        }
+        else
+        {
+            System.out.println("LOOOOOOSEEEERR!!!");
+        }
+        //System.out.println("El ganador es " + quienGana);
         //System.out.println("eleccion Maquina " + eleccionMaquina());
         //System.out.println("actualizador contador 0 " + actualizarContador(0));
         //mostrarMarcador(5, 7);
         //System.out.println("Ganador (1,1)" + guanyador(1, 0));
-        imprimirEleccion(2, false);
+        //imprimirEleccion(2, false);
     }
     
     public static boolean seguirJugando(int contJugador, int contMaquina)
@@ -76,25 +116,25 @@ public class PedraPaperTisoraModular {
         final int PIEDRA = 0;
         final int PAPEL = 1;
         final int TIJERA = 2;
-        if (jugadaUsuario==PIEDRA && jugadaMaquina==PAPEL)
+        if (jugadaUsuario==PAPEL && jugadaMaquina==PIEDRA)
         {
-            resultado = 2;
+            resultado = 5;
         }
-        else if (jugadaUsuario==PAPEL && jugadaMaquina==TIJERA)
+        else if (jugadaUsuario==TIJERA && jugadaMaquina==PAPEL)
         {
-            resultado = 2;
+            resultado = 5;
         }
-        else if (jugadaUsuario==TIJERA && jugadaMaquina==PIEDRA)
+        else if (jugadaUsuario==PIEDRA && jugadaMaquina==TIJERA)
         {
-            resultado = 2;
+            resultado = 5;
         }
         else if (jugadaUsuario == jugadaMaquina)
         {
-            resultado = 0;
+            resultado = 6; //empate
         }
         else
         {
-            resultado = 1;
+            resultado = 7; //maquina
         }
         return resultado;
             
@@ -105,7 +145,7 @@ public class PedraPaperTisoraModular {
         int num;
         do
         {
-            System.out.println("Elige Piedra(0), Papel(1) o Tijera(2): ");
+            System.out.print("Elige Piedra(0), Papel(1) o Tijera(2): ");
             num = sc.nextInt();
             if (num<0 || num>2)
             {
