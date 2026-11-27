@@ -4,6 +4,9 @@
  */
 package juegosorpresa;
 
+import java.util.Random;
+import java.util.Scanner;
+
 /**
  *
  * @author mabardaji
@@ -20,7 +23,14 @@ public class MetodosJuego {
     
     public static int pedirNumero()
     {
-        return 0;
+        Scanner sc = new Scanner(System.in);
+        int num;
+        do
+        {
+            System.out.println("Pon el numero que quieres apostar 1-36- 37 impar 38 par");
+            num = sc.nextInt();
+        }while(num<1 || num>38);
+        return num;
     }
     
     /**S
@@ -29,7 +39,9 @@ public class MetodosJuego {
      */
     public static int caidaBola()
     {
-        return 0;
+        Random rd = new Random();
+        int bola = rd.nextInt(1, 37);
+        return bola;
     }
     
     /**
@@ -42,7 +54,12 @@ public class MetodosJuego {
      */
     public static boolean puedesJugar(String respuesta, int dinero)
     {
-        return true;
+        if (respuesta.equalsIgnoreCase("SI") && dinero > 0)
+        {
+            return true;
+        }
+        else
+            return true;
     }
     
     /**
@@ -56,7 +73,12 @@ public class MetodosJuego {
      */
     public static int ganancias(int dinero_apostado, int num_apostado)
     {
-        return -1;
+        if (num_apostado>=1 && num_apostado<=36)
+            return dinero_apostado*35;
+        else if (num_apostado==37 || num_apostado == 38)
+            return dinero_apostado;
+        
+        return 0;
     }
     
     /**
@@ -66,9 +88,16 @@ public class MetodosJuego {
      * @param dinero_disponible dinero que tiene en la cartera el usuario
      * @return dinero apostado valido 
      */
-     public static int pedirDineroApuesta(int dinero_disponible)
+     public static int pedirDineroApuesta(int dineroCartera)
      {
-         return -1;
+         int apuesta;
+         Scanner sc = new Scanner(System.in);
+         do
+         {
+             System.out.println("cuanto quieres apostar tienes " + dineroCartera + " €");
+            apuesta = sc.nextInt();
+         }while(apuesta<0 || apuesta>dineroCartera);  
+         return apuesta;
      }
      
      /**
@@ -80,9 +109,16 @@ public class MetodosJuego {
      * @param num_apostado
      * @return true si has ganado, false en cualquier otro caso
      */
-    public static boolean eresGanador(int bola, int num_apostado)
+    public static boolean eresGanador(int bola, int numApostado)
     {
-      return true;   
+      if (bola==numApostado)
+            return true;
+      else if (numApostado==37 && bola%2==1)
+            return true;
+      else if (numApostado==38 && bola%2==0)
+            return true;
+      else
+          return false;   
     }
     
      
@@ -92,9 +128,34 @@ public class MetodosJuego {
      * Si no pone respuesta valida debe seguir preguntando hasta que se escriba una de las respuestas validas
      * @return respuesta (valida
      */
-     public static String seguirJugando()
+     public static char seguirJugando()
      {
-         return "";
+         //String respuesta; 
+         char respuesta;
+         Scanner sc = new Scanner(System.in);
+         //do
+         //{
+             System.out.println("quieres seguir jugando (S/N)");
+             respuesta = sc.nextLine().charAt(0);
+             if (respuesta=='s' ||
+                 respuesta=='S')
+             {
+                 System.out.println("Has decidido seguir jugando");
+             }
+             else if (respuesta!='s' ||
+                     respuesta!='S')
+             {
+                 System.out.println("Hasta la proxima");
+             }
+         //}while()
+         
+         //String respuesta;
+         // do{
+         //System.out.println("quieres seguir jugando (Si/No)");
+         //    respuesta = sc.nextLine();
+         //}while(!respuesta.equalsIgnoreCase("SI") && !respuesta.equalsIgnoreCase("NO"));
+         //return respuesta
+         return respuesta;
      }
      
       /**
@@ -103,6 +164,9 @@ public class MetodosJuego {
       */
      public static void pintaAsteriscos(int num)
      {
-         
+         for (int i = 1; i <= num; i++) {
+             System.out.print("*");
+         }
+         System.out.println(" -> " + num);
      }    
 }
