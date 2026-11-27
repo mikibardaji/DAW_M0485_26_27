@@ -37,6 +37,7 @@ public class JuegoSorpresa {
                 //System.out.println(numeroApostado + " apostado " + dineroApostado);
 
                 bola = MetodosJuego.caidaBola();
+                //esto seria una función que si es par o impar deberia decirlo... 
                 System.out.println("Te juegas " + dineroApostado + "€ al numero " + numeroApostado);
                 MetodosJuego.pintaAsteriscos(bola);
                 if (MetodosJuego.eresGanador(bola, numeroApostado))
