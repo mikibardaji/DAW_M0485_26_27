@@ -23,8 +23,37 @@ public class JuegoSorpresa {
      * En qualsevol altre cas, s'acaba el joc i mostres amb quants diners ten vas a casa.
      * 
      */
-    public static void main(String[] args) {
-        // TODO code application logic here
+    public static void main(String[] args) 
+    {
+        final int DINERO_INICIAL = 1000;
+        int cartera = DINERO_INICIAL;
+        int numeroApostado,dineroApostado, bola, ganancias;
+        char seguir;
+        String seguirString="";
+        do
+            {
+                numeroApostado = MetodosJuego.pedirNumero();
+                dineroApostado = MetodosJuego.pedirDineroApuesta(cartera);
+                //System.out.println(numeroApostado + " apostado " + dineroApostado);
+
+                bola = MetodosJuego.caidaBola();
+                System.out.println("Te juegas " + dineroApostado + "€ al numero " + numeroApostado);
+                MetodosJuego.pintaAsteriscos(bola);
+                if (MetodosJuego.eresGanador(bola, numeroApostado))
+                {
+                    System.out.println("has ganado");
+                    ganancias = MetodosJuego.ganancias(dineroApostado, numeroApostado);
+                    cartera += ganancias;
+                }
+                else
+                {
+                    System.out.println("Has perdido " + dineroApostado + " €");
+                    cartera -= dineroApostado;
+                }
+                System.out.println("En cartera tienes " + cartera + "€ ");
+                seguir = MetodosJuego.seguirJugando();
+                seguirString = String.valueOf(seguir);
+            }while(MetodosJuego.puedesJugar(seguirString, cartera));
     }
  
     

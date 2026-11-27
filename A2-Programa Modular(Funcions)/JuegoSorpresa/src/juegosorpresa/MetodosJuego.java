@@ -27,7 +27,7 @@ public class MetodosJuego {
         int num;
         do
         {
-            System.out.println("Pon el numero que quieres apostar 1-36- 37 impar 38 par");
+            System.out.println("Pon el numero que quieres apostar 1 al 36 o 37 impar - 38 par");
             num = sc.nextInt();
         }while(num<1 || num>38);
         return num;
@@ -54,12 +54,12 @@ public class MetodosJuego {
      */
     public static boolean puedesJugar(String respuesta, int dinero)
     {
-        if (respuesta.equalsIgnoreCase("SI") && dinero > 0)
+        if (respuesta.equalsIgnoreCase("S") && dinero > 0)
         {
             return true;
         }
         else
-            return true;
+            return false;
     }
     
     /**
