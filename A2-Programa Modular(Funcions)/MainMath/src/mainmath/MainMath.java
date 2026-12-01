@@ -14,7 +14,7 @@ public class MainMath {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        Math.
+        String frase = String.valueOf(5);
     }
     
 }
