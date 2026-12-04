@@ -101,4 +101,56 @@ public class Botella {
        this.liquidActual = mlCapacitatTotal;
     }
 
+    /**
+     * Vierte siempre 75 ml fuera de la botella
+     * o los ml que pueda
+     * @return ml vertidos
+     */
+    public int verterLiquidoEstandard()
+    {
+        int vertidosReales;
+        if (this.liquidActual>= 75)
+        {
+            this.liquidActual -= 75;
+            vertidosReales = 75;
+        }
+        else
+            {
+              vertidosReales = this.liquidActual;
+              this.liquidActual = 0;
+            }
+        return vertidosReales;
+    }
+    /**
+     * Vierte los ml indicados o los que pueda
+     * @param mlVerter
+     * @return ml vertidos
+     */
+    public int verterLiquido(int mlVerter)
+    {
+        int vertidosReales;
+        if (this.liquidActual>= mlVerter)
+        {
+            this.liquidActual -= mlVerter;
+            vertidosReales = mlVerter;
+
+        }
+        else
+            {
+              vertidosReales = this.liquidActual;
+              this.liquidActual = 0;
+            }
+        return vertidosReales;
+
+    }
+    
+    public boolean isVacia()
+    {
+//        if (this.liquidActual==0)
+//            return true;
+//        else
+//            return false;
+        
+        return (this.liquidActual==0);
+    }
 }

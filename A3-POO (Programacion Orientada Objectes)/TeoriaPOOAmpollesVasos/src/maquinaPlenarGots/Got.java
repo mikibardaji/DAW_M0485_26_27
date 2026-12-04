@@ -52,6 +52,11 @@ public class Got {
     public int getMlActual() {
         return mlActual;
     }
-    
+    /**
+     * llenarLiquido pone el liquido posible en el vaso
+     * 
+     * 
+     * 
+     */
     
 }

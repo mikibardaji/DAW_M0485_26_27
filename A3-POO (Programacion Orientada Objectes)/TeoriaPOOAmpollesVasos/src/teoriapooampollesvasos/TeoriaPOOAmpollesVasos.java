@@ -23,6 +23,18 @@ public class TeoriaPOOAmpollesVasos {
         Got glass = new Got();
         Botella plasticBottle = new Botella(1500, "Plastic");
 
+        //pruebas(bottle, glass, plasticBottle);
+        //tirar liquido hasta vaciar la botella
+        bottle.omplir();
+        System.out.println("mlActual botella " + bottle.getLiquidActual());
+        while (!bottle.isVacia())
+        {
+        System.out.println("Estoy vertiendo... " + bottle.verterLiquidoEstandard());
+        System.out.println("mlActual botella " + bottle.getLiquidActual());
+        }
+    }
+
+    private static void pruebas(Botella bottle, Got glass, Botella plasticBottle) {
         System.out.println("capacitat botella " + bottle.getMlCapacitatTotal());
         System.out.println("material botella " + bottle.getMaterial());
         System.out.println("mlActual botella " + bottle.getLiquidActual());
