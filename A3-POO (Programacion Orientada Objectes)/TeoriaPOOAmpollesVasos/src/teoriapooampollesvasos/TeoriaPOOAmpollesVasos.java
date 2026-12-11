@@ -42,13 +42,28 @@ public class TeoriaPOOAmpollesVasos {
          //opcion 2, aprovechar el int de verter y ponerlo en iomplir
              if (!glass1.isLleno()) //para no tirarlo maS AL VASO
              {
-                 System.out.println("Estoy llenando vaso se derrama... " + glass1.omplir(bottle.verterLiquidoEstandard()));
+                 System.out.println("Estoy llenando vaso1 se derrama... " + glass1.omplir(bottle.verterLiquidoEstandard()));
              }
-             else
+             else if (!glass2.isLleno())
              {
-                 System.out.println("Sigo vaciando la botella... " + bottle.verterLiquidoEstandard());
+                 System.out.println("Estoy llenando vaso2 se derrama... " + glass2.omplir(bottle.verterLiquidoEstandard()));
+                 //System.out.println("Sigo vaciando la botella... " + bottle.verterLiquidoEstandard());
              }
-            System.out.println("El vaso esta a " + glass1.getMlActual());
+             else if (!glass3.isLleno())
+             {
+                 System.out.println("Estoy llenando vaso3 se derrama... " + glass3.omplir(bottle.verterLiquidoEstandard()));
+                 //System.out.println("Sigo vaciando la botella... " + bottle.verterLiquidoEstandard());
+             }
+             else if (!glass4.isLleno())
+             {
+                 System.out.println("Estoy llenando vaso4 se derrama... " + glass4.omplir(bottle.verterLiquidoEstandard()));
+                 //System.out.println("Sigo vaciando la botella... " + bottle.verterLiquidoEstandard());
+             }             
+            System.out.println("El vaso1 esta a " + glass1.getMlActual());
+            System.out.println("El vaso2 esta a " + glass2.getMlActual());
+            System.out.println("El vaso3 esta a " + glass3.getMlActual());
+            System.out.println("El vaso4 esta a " + glass4.getMlActual());
+            
             System.out.println("mlActual botella " + bottle.getLiquidActual());
             System.out.print("aprieta enter para continuar... ");
             sc.nextLine(); //pausa 
