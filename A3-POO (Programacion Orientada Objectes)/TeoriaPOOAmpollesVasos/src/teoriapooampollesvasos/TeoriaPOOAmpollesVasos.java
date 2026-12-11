@@ -56,7 +56,7 @@ public class TeoriaPOOAmpollesVasos {
              }
              else if (!glass4.isLleno())
              {
-                 System.out.println("Estoy llenando vaso4 se derrama... " + glass4.omplir(bottle.verterLiquidoEstandard()));
+                 System.out.println("Estoy llenando vaso3 se derrama... " + glass3.omplir(bottle.verterLiquidoEstandard()));
                  //System.out.println("Sigo vaciando la botella... " + bottle.verterLiquidoEstandard());
              }             
             System.out.println("El vaso1 esta a " + glass1.getMlActual());
