@@ -78,7 +78,7 @@ public class Botella {
         return material;
     }
 
-    public boolean isTapon() {
+    public boolean isCerrada() {
         return tapon;
     }
 
@@ -98,29 +98,38 @@ public class Botella {
     
     public void omplir()
     {
+       this.obrir(); //quito el tapon
        this.liquidActual = mlCapacitatTotal;
     }
 
     /**
      * Vierte siempre 75 ml fuera de la botella
      * o los ml que pueda
-     * @return ml vertidos
+     * @return ml vertidos si deveulve -1 esta tapada
      */
     public int verterLiquidoEstandard()
     {
         final int MLVERTIDOS = 75;
         int vertidosReales;
-        if (this.liquidActual>= MLVERTIDOS)
+        if (this.isCerrada()) //tapado no vierte liquido
         {
-            this.liquidActual -= MLVERTIDOS;
-            vertidosReales = MLVERTIDOS;
+            return -1; //que es el aviso de que esta cerrada y por tanto no vierto nada
         }
         else
+        {
+            if (this.liquidActual>= MLVERTIDOS)
             {
-              vertidosReales = this.liquidActual;
-              this.liquidActual = 0;
+                this.liquidActual -= MLVERTIDOS;
+                vertidosReales = MLVERTIDOS;
             }
-        return vertidosReales;
+            else
+                {
+                  vertidosReales = this.liquidActual;
+                  this.liquidActual = 0;
+                }
+            return vertidosReales;
+        }
+        
     }
     /**
      * Vierte los ml indicados o los que pueda
@@ -130,19 +139,25 @@ public class Botella {
     public int verterLiquido(int mlVerter)
     {
         int vertidosReales;
-        if (this.liquidActual>= mlVerter)
+        if (this.isCerrada()) //tapado no vierte liquido
         {
-            this.liquidActual -= mlVerter;
-            vertidosReales = mlVerter;
-
+            return -1; //que es el aviso de que esta cerrada y por tanto no vierto nada
         }
         else
+        {
+            if (this.liquidActual>= mlVerter)
             {
-              vertidosReales = this.liquidActual;
-              this.liquidActual = 0;
-            }
-        return vertidosReales;
+                this.liquidActual -= mlVerter;
+                vertidosReales = mlVerter;
 
+            }
+            else
+                {
+                  vertidosReales = this.liquidActual;
+                  this.liquidActual = 0;
+                }
+            return vertidosReales;
+        }
     }
     
     public boolean isVacia()

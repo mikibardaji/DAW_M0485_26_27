@@ -43,9 +43,6 @@ public class TeoriaPOOAmpollesVasos {
              {
                  System.out.println("Sigo vaciando la botella... " + bottle.verterLiquidoEstandard());
              }
-                     
-                
-          
             System.out.println("El vaso esta a " + glass.getMlActual());
             System.out.println("mlActual botella " + bottle.getLiquidActual());
             System.out.print("aprieta enter para continuar... ");

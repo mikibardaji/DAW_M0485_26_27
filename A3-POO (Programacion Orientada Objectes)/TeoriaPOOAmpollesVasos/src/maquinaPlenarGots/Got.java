@@ -81,22 +81,17 @@ public class Got {
             }
             else
             {
-                this.mlActual += mlAnyadida;
-                if (this.mlActual> this.mlCapacitatTotal)
+                this.mlActual += mlAnyadida;//modificar o calcular propiedad
+                if (this.mlActual> this.mlCapacitatTotal) //validacion es despues de anyadir que no supere la cantidad
                 {
                     int derrame = this.mlActual - this.mlCapacitatTotal;
-                    this.mlActual = this.mlCapacitatTotal;
+                    this.mlActual = this.mlCapacitatTotal;//modificar o calcular propiedad
                     //quiero informa a quien me ha llamado que ha sobrado y cuanta
                     return derrame;
                 }
                 return 0;
             }
-                
-            
-            //validacion es despues de anyadir que no supere la cantidad
-            
-            //modificar o calcular propiedad
-            
+
         }
     
 }
