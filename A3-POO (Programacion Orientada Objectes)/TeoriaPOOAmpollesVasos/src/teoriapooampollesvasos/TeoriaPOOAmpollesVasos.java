@@ -4,6 +4,7 @@
  */
 package teoriapooampollesvasos;
 
+import java.util.Scanner;
 import maquinaPlenarGots.Botella;
 import maquinaPlenarGots.Got;
 
@@ -21,16 +22,34 @@ public class TeoriaPOOAmpollesVasos {
         boolean cierto;
         Botella bottle = new Botella();
         Got glass = new Got();
+        int liquidoBotella;
         Botella plasticBottle = new Botella(1500, "Plastic");
-
+        Scanner sc = new Scanner(System.in);
         //pruebas(bottle, glass, plasticBottle);
         //tirar liquido hasta vaciar la botella
         bottle.omplir();
         System.out.println("mlActual botella " + bottle.getLiquidActual());
         while (!bottle.isVacia())
         {
-        System.out.println("Estoy vertiendo... " + bottle.verterLiquidoEstandard());
-        System.out.println("mlActual botella " + bottle.getLiquidActual());
+         //   opcion 1 ir paso a paso  
+         //     liquidoBotella = bottle.verterLiquidoEstandard();
+         //     System.out.println("Estoy llenando vaso... " + glass.omplir(liquidoBotella));
+         //opcion 2, aprovechar el int de verter y ponerlo en iomplir
+             if (!glass.isLleno()) //para no tirarlo maS AL VASO
+             {
+                 System.out.println("Estoy llenando vaso se derrama... " + glass.omplir(bottle.verterLiquidoEstandard()));
+             }
+             else
+             {
+                 System.out.println("Sigo vaciando la botella... " + bottle.verterLiquidoEstandard());
+             }
+                     
+                
+          
+            System.out.println("El vaso esta a " + glass.getMlActual());
+            System.out.println("mlActual botella " + bottle.getLiquidActual());
+            System.out.print("aprieta enter para continuar... ");
+            sc.nextLine(); //pausa 
         }
     }
 

@@ -27,7 +27,7 @@ public class Botella {
     public Botella()
     {
         material = "Cristal";
-        mlCapacitatTotal = 500;
+        mlCapacitatTotal = 500; //ja no es pot modificar més el seu valor
         liquidActual = 0;
         tapon = true;         
     }
@@ -108,11 +108,12 @@ public class Botella {
      */
     public int verterLiquidoEstandard()
     {
+        final int MLVERTIDOS = 75;
         int vertidosReales;
-        if (this.liquidActual>= 75)
+        if (this.liquidActual>= MLVERTIDOS)
         {
-            this.liquidActual -= 75;
-            vertidosReales = 75;
+            this.liquidActual -= MLVERTIDOS;
+            vertidosReales = MLVERTIDOS;
         }
         else
             {
@@ -149,8 +150,7 @@ public class Botella {
 //        if (this.liquidActual==0)
 //            return true;
 //        else
-//            return false;
-        
+//            return false; 
         return (this.liquidActual==0);
     }
 }

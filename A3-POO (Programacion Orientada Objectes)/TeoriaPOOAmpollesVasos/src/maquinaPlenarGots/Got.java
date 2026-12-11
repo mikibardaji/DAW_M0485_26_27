@@ -52,11 +52,51 @@ public class Got {
     public int getMlActual() {
         return mlActual;
     }
+
     /**
-     * llenarLiquido pone el liquido posible en el vaso
      * 
-     * 
-     * 
+     * @return true si esta al maximo de su capacidad false en otro caso
      */
+    public boolean isLleno()
+    {
+        return this.mlActual == this.mlCapacitatTotal;
+        //if ... return true else return false
+    }
+    
+    /**
+     * llena con el liquido, si
+     * @param mlAnyadida
+     * @return -1 cantidad anyadida era negativa no se ha añadido
+     *         cantidad positiva es el ml vertidos de mas
+     *         0 se ha añadido
+     */
+    public int omplir(int mlAnyadida)
+        {
+            //tengo que hacer alguna validacion? 
+            if (mlAnyadida<0)
+            {
+                System.out.println("No permite valores negativos"); //
+                // para poner errores, mejor devolver algun valor al main
+                return -1;
+            }
+            else
+            {
+                this.mlActual += mlAnyadida;
+                if (this.mlActual> this.mlCapacitatTotal)
+                {
+                    int derrame = this.mlActual - this.mlCapacitatTotal;
+                    this.mlActual = this.mlCapacitatTotal;
+                    //quiero informa a quien me ha llamado que ha sobrado y cuanta
+                    return derrame;
+                }
+                return 0;
+            }
+                
+            
+            //validacion es despues de anyadir que no supere la cantidad
+            
+            //modificar o calcular propiedad
+            
+        }
     
 }
