@@ -54,27 +54,27 @@ public class TeoriaPOOAmpollesVasos {
         System.out.println("capacitat botella " + bottle.getMlCapacitatTotal());
         System.out.println("material botella " + bottle.getMaterial());
         System.out.println("mlActual botella " + bottle.getLiquidActual());
-        System.out.println("tapon " + bottle.isTapon());
+        System.out.println("tapon " + bottle.isCerrada());
         
         bottle.setLiquidActual(800);
         System.out.println("Le pongo 800 ml");
         System.out.println("capacitat botella " + bottle.getMlCapacitatTotal());
         System.out.println("material botella " + bottle.getMaterial());
         System.out.println("mlActual botella " + bottle.getLiquidActual());
-        System.out.println("tapon " + bottle.isTapon());
+        System.out.println("tapon " + bottle.isCerrada());
         
         System.out.println("Plastic botle");
         System.out.println("capacitat botella " + plasticBottle.getMlCapacitatTotal());
         System.out.println("material botella " + plasticBottle.getMaterial());
         System.out.println("mlActual botella " + plasticBottle.getLiquidActual());
-        System.out.println("tapon " + plasticBottle.isTapon());
+        System.out.println("tapon " + plasticBottle.isCerrada());
         
         plasticBottle.setLiquidActual(800);
         System.out.println("Le pongo 800 ml");
         System.out.println("capacitat botella " + plasticBottle.getMlCapacitatTotal());
         System.out.println("material botella " + plasticBottle.getMaterial());
         System.out.println("mlActual botella " + plasticBottle.getLiquidActual());
-        System.out.println("tapon " + plasticBottle.isTapon());    
+        System.out.println("tapon " + plasticBottle.isCerrada());    
         plasticBottle.omplir();
         System.out.println("omplo la botella");
         System.out.println("capacitat botella " + plasticBottle.getMlCapacitatTotal());        
