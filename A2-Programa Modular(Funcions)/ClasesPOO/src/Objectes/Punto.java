@@ -55,7 +55,7 @@ public class Punto {
     public double distancia(Punto p)
     {
         int disX = this.getX() - p.getX();
-        int disY = this.getY() - p.getY();
+        int disY = getY() - p.getY();
         disX = disX * disX;
         disY = disY * disY;
         double suma = disX + disY;
