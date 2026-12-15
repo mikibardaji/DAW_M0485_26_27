@@ -14,7 +14,8 @@ public class Botella {
     private final int mlCapacitatTotal; //per ara sempre private que vol dir que ningu PER FORA LI POT CANVIAR EL VALOR
     //TipusLiquid
     //material
-    private String material; //para la maquina de servir no es importante, pero para el objeto botella SI
+    //private final String material; //para la maquina de servir no es importante, pero para el objeto botella SI
+    private Material material;
     //liquidActual
     private int liquidActual;
     //tapon
@@ -26,15 +27,24 @@ public class Botella {
      */
     public Botella()
     {
-        material = "Cristal";
+        material = Material.VIDRE;
         mlCapacitatTotal = 500; //ja no es pot modificar més el seu valor
         liquidActual = 0;
         tapon = true;         
     }
     
-    public Botella(int mlCapacitat, String material)
+    //opcion facil, pero no es lo normal
+    public Botella(int mlCapacitat, Material material)
     {
         this.material = material;
+        this.mlCapacitatTotal = mlCapacitat;
+        liquidActual = 0;
+        tapon = true;
+    }
+    
+    public Botella(int mlCapacitat, String newMaterial)
+    {
+        this.material = Material.valueOf(newMaterial);
         this.mlCapacitatTotal = mlCapacitat;
         liquidActual = 0;
         tapon = true;
@@ -44,6 +54,11 @@ public class Botella {
     //metodes que son funcions/metodes que faran canviar el nostre objecte
     //o que mostraran coses del nostre objecte.
     
+    //NO PUEDE TENER SETTER AL SER FINAL
+//    public void setMaterial(String nuevoMaterial)
+//    {
+//        this.material = nuevoMaterial;
+//    }
     //setter 
     public void setLiquidActual(int ml)
     {// validacions perque el objecte no tingui valors raros
@@ -74,9 +89,14 @@ public class Botella {
         return mlCapacitatTotal;
     }
 
-    public String getMaterial() {
+//    Opcion 1 le devuelvo el objeto y quien me haya llamado ya se "apañara"
+    public Material getMaterial() {
         return material;
     }
+    
+//    public String getMaterial() {
+//        return material.name();
+//    }
 
     public boolean isCerrada() {
         return tapon;

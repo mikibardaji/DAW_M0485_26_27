@@ -88,7 +88,7 @@ public class Rectangulo {
     public void imprimir() {
 //        System.out.println("Rectángulo [(" + x1 + "," + y1 + ")(" + x2 + "," + y2 + ")]");
         System.out.println("Rectángulo [(" + x1 + "," + y1 + ")(" + x2 + "," + y2 + ")]"
-                + " | Perímetro: " + getPerimetro()
+                + " | Perímetro: " + this.getPerimetro()
                 + " | Área: " + getArea());
     }
 

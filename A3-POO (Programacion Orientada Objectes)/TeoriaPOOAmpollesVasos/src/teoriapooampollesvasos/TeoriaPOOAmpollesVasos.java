@@ -7,6 +7,7 @@ package teoriapooampollesvasos;
 import java.util.Scanner;
 import maquinaPlenarGots.Botella;
 import maquinaPlenarGots.Got;
+import maquinaPlenarGots.Material;
 
 /**
  *
@@ -18,6 +19,73 @@ public class TeoriaPOOAmpollesVasos {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
+       try{
+       Botella bot = new Botella();
+       Botella bot2 = new Botella(2000, "TetraBrik");
+       
+       //si me devuelve un string
+       System.out.println("Material de la botella " + bot.getMaterial());
+       
+       //si me devuelve un objeto
+       Material queMaterial = bot.getMaterial();
+        System.out.println("Material de la botella " + queMaterial.name());
+       }
+       catch(IllegalArgumentException ex)
+       {
+           System.out.println("No se puede hacer una botella del material indicado");
+           System.out.println(ex.getMessage());
+       }
+        
+        
+        //maquinaServir();
+        
+    }
+
+    private static void pruebas(Botella bottle, Got glass, Botella plasticBottle) {
+        System.out.println("capacitat botella " + bottle.getMlCapacitatTotal());
+        System.out.println("material botella " + bottle.getMaterial());
+        System.out.println("mlActual botella " + bottle.getLiquidActual());
+        System.out.println("tapon " + bottle.isCerrada());
+        
+        bottle.setLiquidActual(800);
+        System.out.println("Le pongo 800 ml");
+        System.out.println("capacitat botella " + bottle.getMlCapacitatTotal());
+        System.out.println("material botella " + bottle.getMaterial());
+        System.out.println("mlActual botella " + bottle.getLiquidActual());
+        System.out.println("tapon " + bottle.isCerrada());
+        
+        System.out.println("Plastic botle");
+        System.out.println("capacitat botella " + plasticBottle.getMlCapacitatTotal());
+        System.out.println("material botella " + plasticBottle.getMaterial());
+        System.out.println("mlActual botella " + plasticBottle.getLiquidActual());
+        System.out.println("tapon " + plasticBottle.isCerrada());
+        
+        plasticBottle.setLiquidActual(800);
+        System.out.println("Le pongo 800 ml");
+        System.out.println("capacitat botella " + plasticBottle.getMlCapacitatTotal());
+        System.out.println("material botella " + plasticBottle.getMaterial());
+        System.out.println("mlActual botella " + plasticBottle.getLiquidActual());
+        System.out.println("tapon " + plasticBottle.isCerrada());    
+        plasticBottle.omplir();
+        System.out.println("omplo la botella");
+        System.out.println("capacitat botella " + plasticBottle.getMlCapacitatTotal());        
+        System.out.println("mlActual botella " + plasticBottle.getLiquidActual());
+        
+       
+        System.out.println("Got creat");
+        System.out.println("tamanyo " + glass.getTamanyo());
+        System.out.println("Material " + glass.getMaterial());
+        System.out.println("CapacitatTotal " + glass.getMlCapacitatTotal());
+        System.out.println("getMlActual " + glass.getMlActual());
+        System.out.println("omplo el got");
+        glass.omplir();
+        System.out.println("getMlActual " + glass.getMlActual());
+        System.out.println("me'l bec");
+        glass.beure();
+        System.out.println("getMlActual " + glass.getMlActual());
+    }
+
+    public static void maquinaServir() {
         int nume;
         boolean cierto;
         Botella bottle = new Botella();
@@ -68,50 +136,6 @@ public class TeoriaPOOAmpollesVasos {
             System.out.print("aprieta enter para continuar... ");
             sc.nextLine(); //pausa 
         }
-    }
-
-    private static void pruebas(Botella bottle, Got glass, Botella plasticBottle) {
-        System.out.println("capacitat botella " + bottle.getMlCapacitatTotal());
-        System.out.println("material botella " + bottle.getMaterial());
-        System.out.println("mlActual botella " + bottle.getLiquidActual());
-        System.out.println("tapon " + bottle.isCerrada());
-        
-        bottle.setLiquidActual(800);
-        System.out.println("Le pongo 800 ml");
-        System.out.println("capacitat botella " + bottle.getMlCapacitatTotal());
-        System.out.println("material botella " + bottle.getMaterial());
-        System.out.println("mlActual botella " + bottle.getLiquidActual());
-        System.out.println("tapon " + bottle.isCerrada());
-        
-        System.out.println("Plastic botle");
-        System.out.println("capacitat botella " + plasticBottle.getMlCapacitatTotal());
-        System.out.println("material botella " + plasticBottle.getMaterial());
-        System.out.println("mlActual botella " + plasticBottle.getLiquidActual());
-        System.out.println("tapon " + plasticBottle.isCerrada());
-        
-        plasticBottle.setLiquidActual(800);
-        System.out.println("Le pongo 800 ml");
-        System.out.println("capacitat botella " + plasticBottle.getMlCapacitatTotal());
-        System.out.println("material botella " + plasticBottle.getMaterial());
-        System.out.println("mlActual botella " + plasticBottle.getLiquidActual());
-        System.out.println("tapon " + plasticBottle.isCerrada());    
-        plasticBottle.omplir();
-        System.out.println("omplo la botella");
-        System.out.println("capacitat botella " + plasticBottle.getMlCapacitatTotal());        
-        System.out.println("mlActual botella " + plasticBottle.getLiquidActual());
-        
-       
-        System.out.println("Got creat");
-        System.out.println("tamanyo " + glass.getTamanyo());
-        System.out.println("Material " + glass.getMaterial());
-        System.out.println("CapacitatTotal " + glass.getMlCapacitatTotal());
-        System.out.println("getMlActual " + glass.getMlActual());
-        System.out.println("omplo el got");
-        glass.omplir();
-        System.out.println("getMlActual " + glass.getMlActual());
-        System.out.println("me'l bec");
-        glass.beure();
-        System.out.println("getMlActual " + glass.getMlActual());
     }
     
 }
